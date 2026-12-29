@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How ready is your new business?</title>
+<meta name="description" content="Five questions for agency and studio owners. Get a score out of 20, your weakest spot and one thing to do this week.">
+<meta property="og:title" content="How ready is your new business?">
+<meta property="og:description" content="Five questions for agency and studio owners. Two minutes.">
+<meta property="og:url" content="https://dotconnectors.co/scorecard/">
+<link rel="canonical" href="https://dotconnectors.co/scorecard/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='8' fill='%23FF2E88'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0B0B0B;--card:#141414;--line:#262626;--mute:#B5B5B5;--pink:#FF2E88;--lime:#C6FF00;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#fff;font:400 17px/1.5 Inter,system-ui,sans-serif}
+main{max-width:640px;margin:0 auto;padding:28px 20px 72px}
+h1,h2,.d{font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:800;letter-spacing:-.03em;line-height:1.05;margin:0}
+.logo{display:flex;align-items:center;font-size:22px}.logo i{width:.6em;height:.6em;border-radius:9px;background:var(--pink);margin:0 .05em}
+h1{font-size:clamp(38px,9vw,60px);margin:40px 0 14px}h1 em{font-style:normal;color:var(--pink)}
+p{margin:0 0 14px}.mute{color:var(--mute)}
+fieldset{border:1px solid var(--line);background:var(--card);border-radius:20px;padding:22px;margin:22px 0 0;min-width:0}
+legend{float:left;width:100%;padding:0;margin-bottom:14px;font:800 23px/1.15 'Bricolage Grotesque',Inter,sans-serif}
+legend small{display:block;font:600 12px Inter,sans-serif;letter-spacing:.14em;color:var(--pink);margin-bottom:8px}
+label{clear:both;display:flex;gap:12px;align-items:center;border:1px solid #333;border-radius:14px;padding:13px 14px;margin-top:10px;cursor:pointer}
+label:has(:checked){border-color:var(--pink);background:#2a0f1b}input{accent-color:var(--pink);flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:99px;font:600 16px Inter,sans-serif;text-decoration:none;border:2px solid #fff;background:none;color:#fff;cursor:pointer}
+.btn.p{background:var(--pink);border-color:var(--pink);color:#0B0B0B}.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+#msg{color:var(--lime);margin:12px 0 0}
+#out{margin-top:36px}.score{font-size:96px;color:var(--pink)}.score span{font-size:32px;color:var(--mute)}
+.box{border:1px solid var(--line);border-radius:20px;padding:22px;margin-top:18px}.box.week{background:var(--lime);border-color:var(--lime);color:#0B0B0B}
+.box h2{font-size:22px;margin-bottom:8px}.box p{margin:0}
+</style></head><body><main>
+<a class="d logo" href="/" style="color:inherit;text-decoration:none">d<i></i>t connectors</a>
+<h1>How ready is your <em>new business?</em></h1>
+<p class="mute">Five questions for agency and studio owners. Two minutes. Answer for how it is today, not how you'd like it to be.</p>
+<form id="f"></form>
+<p id="msg" role="status"></p>
+<section id="out" hidden aria-live="polite"></section>
+</main>
+<script>
+const Q=[
+{q:"Can you name the ten brands you want most?",a:[["Yes, all ten, by name",4],["About five",2],["I can name the kind of brand, not the names",1],["We take what comes in",0]],
+ t:"Your list",why:"A category isn't a target. Nobody can introduce you to \"challenger food brands\".",week:"Write ten brand names on one page. Next to each, one line on why you and why now."},
+{q:"How many of those brands have you had a real conversation with in the last two years?",a:[["Five or more",4],["Two to four",2],["One",1],["None, or I don't have a list",0]],
+ t:"Your access",why:"You may be a great fit for brands that don't know you're there.",week:"Take your top three brands and ask five people you trust who they know inside."},
+{q:"Think of your last three big wins. How did the first conversation start?",a:[["Outreach I planned, to a brand I'd picked",4],["A mix of planned outreach and referrals",3],["Referrals or old contacts",1],["They found us, or I'm not sure",0]],
+ t:"Your pipeline",why:"Referrals are lovely. You just can't decide when they show up or who they are.",week:"Trace all three wins back to the first hello. Find the one move you could repeat on purpose."},
+{q:"What did your time and money on new business get you in the last 12 months?",a:[["Meetings with brands I wanted, and some became clients",4],["Some good meetings, no clients yet",2],["Plenty of activity, very few meetings",1],["Very little, or I can't tell",0]],
+ t:"Your effort",why:"Busy and working aren't the same thing.",week:"List what you spent time and money on. Circle what led to a real conversation. Stop one thing that didn't."},
+{q:"If someone introduced you to your number one brand tomorrow, are you ready?",a:[["Yes. I know what I'd say and show",4],["Mostly. I'd need a few days",2],["Not really. Something needs building first",1],["I don't know",0]],
+ t:"Your readiness",why:"A good introduction only happens once. Be ready for it.",week:"Write what you'd say in the first five minutes with that brand, and pick the one piece of work you'd show."}];
+const $=id=>document.getElementById(id), f=$("f");
+f.innerHTML=Q.map((x,i)=>`<fieldset><legend><small>QUESTION ${i+1} OF 5</small>${x.q}</legend>${x.a.map((o,j)=>`<label><input type="radio" name="q${i}" value="${j}"><span>${o[0]}</span></label>`).join("")}</fieldset>`).join("")+`<div class="row"><button class="btn p">Show my score</button></div>`;
+const picks=()=>Q.map((_,i)=>{const c=f.querySelector(`[name=q${i}]:checked`);return c?+c.value:null});
+let shown=false;
+function result(p){
+ const s=p.map((j,i)=>Q[i].a[j][1]), total=s.reduce((a,b)=>a+b,0);
+ const low=[4,0,1,2,3].reduce((b,i)=>s[i]<s[b]?i:b,4), perfect=s[low]===4;
+ const head=perfect||total>=16?"You're ready. Now it's about doors.":total>=10?"You're close. One gap is slowing you down.":"Good to know now. Start with one thing.";
+ return {total,low,perfect,head};
+}
+function show(){
+ const p=picks(); if(p.includes(null)){$("msg").textContent="Answer all five and I'll show your score.";return}
+ $("msg").textContent="";shown=true;
+ const r=result(p),x=Q[r.low],o=$("out");
+ o.innerHTML=`<div class="d score">${r.total}<span> / 20</span></div><h2>${r.head}</h2>`+
+ (r.perfect?`<div class="box week"><h2>This week</h2><p>Pick the one brand on your list you can't get to, and work out who could open that door.</p></div>`:
+ `<div class="box"><h2>Your weakest spot: ${x.t.toLowerCase()}</h2><p>${x.why}</p></div><div class="box week"><h2>One thing to do this week</h2><p>${x.week}</p></div>`)+
+ `<div class="box"><h2>Want to compare notes?</h2><p>Bring one brand you want. It's 20 minutes, and we swap how we each see it.</p>
+ <div class="row"><a class="btn p" href="https://calendar.app.google/rWEd18r3sqkYyZms6" target="_blank" rel="noopener">Pick a time with Mike</a><button type="button" class="btn" id="copy">Copy my answers</button></div>
+ <p class="mute" style="margin-top:14px">Or email mike@dotconnectors.co. Your answers aren't sent or saved anywhere unless you send them.</p></div>`;
+ o.hidden=false;
+ $("copy").onclick=async e=>{const t=`My new business score: ${r.total}/20\n`+Q.map((q,i)=>`${q.q} ${q.a[p[i]][0]}`).join("\n");
+  try{await navigator.clipboard.writeText(t);e.target.textContent="Copied"}catch(_){const a=document.createElement("textarea");a.value=t;a.rows=8;a.style.cssText="width:100%;margin-top:12px";e.target.parentNode.after(a);a.select()}};
+}
+f.onsubmit=e=>{e.preventDefault();show();if(shown)$("out").scrollIntoView({behavior:"smooth"})};
+f.onchange=()=>{if(shown)show()};
+</script></body></html>
