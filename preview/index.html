@@ -144,9 +144,10 @@ function connect(){const n=dream.value.trim();
  if(!n){$('said').textContent='Give me a name first.';dream.focus();return}
  firstBrand=firstBrand||n;track('connect_dots',{brand:n});
  quick();$('who').value=n;
- $('said').innerHTML='';const s=document.createElement('span');s.textContent="That's the picture. Now tell me why. ";const a=document.createElement('a');a.href='#talk';a.textContent='Go';a.style.color='#fff';$('said').append(s,a)}
+ $('said').textContent="That's the picture. Now tell me why.";
+ clearTimeout(jump);jump=setTimeout(()=>{dream.blur();$('talk').scrollIntoView({behavior:'smooth'})},2800)}
 function play(){stage.classList.remove('on');void stage.getBoundingClientRect();stage.classList.add('on')}
-let back;
+let back,jump;
 function quick(){clearTimeout(back);stage.classList.add('fast');play();back=setTimeout(()=>{stage.classList.remove('fast');play()},6000)}
 $('go').addEventListener('click',connect);
 dream.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();connect()}});
