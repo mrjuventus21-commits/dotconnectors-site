@@ -72,13 +72,13 @@ footer{padding:56px 0;font-size:clamp(28px,4.6vw,56px)}footer em{font-style:norm
 form input,textarea{background:#202020;border-color:#3d3d3d;color:#fff}form input:focus,textarea:focus{background:#262626}
 .small,.small a{color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.on #wire{animation:draw 12s linear infinite!important}.on #target{animation:blue 12s linear infinite!important}}
-.on.fast #wire{animation:draw2 .7s ease-in-out both}
-.on.fast #target{animation:hit .2s .65s both}
-.on.fast .halo{animation:pulse 1s .75s ease-out}.on.fast .halo+.halo{animation:pulse 1s 1.05s ease-out}
+.on.fast #wire{animation:draw2 1.15s ease-in-out both}
+.on.fast #target{animation:hit .25s 1.15s both}
+.on.fast .halo{animation:pulse 1s 1.25s ease-out}.on.fast .halo+.halo{animation:pulse 1s 1.55s ease-out}
 @keyframes draw2{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes hit{from{fill:#0B0B0B;stroke:#666;filter:none}to{fill:#2F8CFF;stroke:#BFDCFF;filter:drop-shadow(0 0 16px #2F8CFF) drop-shadow(0 0 40px #2F8CFF)}}
 @keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(2.6);opacity:0}}
-@media (prefers-reduced-motion:reduce){.on.fast #wire{animation:draw2 .7s ease-in-out both!important}.on.fast #target{animation:hit .2s .65s both!important}}
+@media (prefers-reduced-motion:reduce){.on.fast #wire{animation:draw2 1.15s ease-in-out both!important}.on.fast #target{animation:hit .25s 1.15s both!important}}
 .lede{margin:18px 0 28px;max-width:660px;font-size:clamp(21px,2.5vw,30px);line-height:1.38;color:#F4F4F4;text-wrap:balance}
 </style></head><body>
 <div class="ban">PREVIEW. Your live site hasn't changed, and nothing here sends.</div>
@@ -145,7 +145,7 @@ function connect(){const n=dream.value.trim();
  firstBrand=firstBrand||n;track('connect_dots',{brand:n});
  quick();$('who').value=n;
  $('said').textContent="That's the picture. Now tell me why.";
- clearTimeout(jump);jump=setTimeout(()=>{dream.blur();glide($('talk'),550)},900)}
+ clearTimeout(jump);jump=setTimeout(()=>{dream.blur();glide($('talk'),650)},1600)}
 function play(){stage.classList.remove('on');void stage.getBoundingClientRect();stage.classList.add('on')}
 let back,jump,gliding;
 const stop=()=>{cancelAnimationFrame(gliding)};
