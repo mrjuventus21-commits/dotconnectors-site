@@ -79,14 +79,16 @@ form input,textarea{background:#202020;border-color:#3d3d3d;color:#fff}form inpu
 @keyframes hit{from{fill:#0B0B0B;stroke:#666;filter:none}to{fill:#2F8CFF;stroke:#BFDCFF;filter:drop-shadow(0 0 16px #2F8CFF) drop-shadow(0 0 40px #2F8CFF)}}
 @keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(2.6);opacity:0}}
 @media (prefers-reduced-motion:reduce){.on.fast #wire{animation:draw2 1.9s ease-in-out both!important}.on.fast #target{animation:hit .25s 1.8s both!important}}
+.lede{margin:18px 0 28px;max-width:660px;font-size:clamp(21px,2.5vw,30px);line-height:1.38;color:#F4F4F4;text-wrap:balance}
+.lede b{display:block;font-family:'Bricolage Grotesque',Inter,sans-serif;font-weight:800;font-size:1.25em;letter-spacing:-.02em;color:#fff}
+.lede span{white-space:nowrap}.lede em{font-style:normal;font-weight:600;color:var(--pink)}
 </style></head><body>
 <div class="ban">PREVIEW. Your live site hasn't changed, and nothing here sends.</div>
 <header class="hero"><canvas id="sky"></canvas><div class="glow"></div>
 <div class="w top" style="width:100%"><div class="d logo">d<i></i>t connectors</div><a class="btn" href="#talk" style="display:inline-flex;align-items:center;text-decoration:none">Talk to me</a></div>
 <div class="w heroin" style="width:100%">
 <h1><span>Your dream client has never heard of you.</span><em>Awkward.</em></h1>
-<p class="sub" style="margin-bottom:6px">I introduce you to the brands you want to work with.</p>
-<p style="margin:0 0 24px;font-size:14px;color:var(--mute)">For agencies and studios.</p>
+<p class="lede"><b>Let's fix that.</b> I introduce agencies and studios to brands they'll love, <span>and who'll <em>love them back.</em></span></p>
 <form class="try" id="try" style="display:flex;margin:0"><input id="dream" aria-label="Your dream client" placeholder="Type your dream client" maxlength="24" autocomplete="off" style="background:none;border:0;color:#fff"><button type="button" class="btn" id="go">Connect the dots</button></form>
 <svg id="stage" class="on" viewBox="0 0 760 130" aria-hidden="true">
 <path id="wire" pathLength="1" d="M40 55 C 160 -5, 260 115, 380 55 S 600 -5, 720 55"/>
