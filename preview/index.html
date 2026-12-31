@@ -145,7 +145,7 @@ function connect(){const n=dream.value.trim();
  firstBrand=firstBrand||n;track('connect_dots',{brand:n});
  quick();$('who').value=n;
  $('said').textContent="That's the picture. Now tell me why.";
- clearTimeout(jump);jump=setTimeout(()=>{dream.blur();glide($('talk'),650)},1600)}
+ clearTimeout(jump);jump=setTimeout(()=>{dream.blur();glide($('talk'),600)},1400)}
 function play(){stage.classList.remove('on');void stage.getBoundingClientRect();stage.classList.add('on')}
 let back,jump,gliding;
 const stop=()=>{cancelAnimationFrame(gliding)};
