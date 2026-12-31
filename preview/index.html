@@ -35,7 +35,6 @@ h1{font-size:clamp(42px,8.4vw,112px)}h1 span{display:block}h1 em{font-style:norm
 @keyframes blue{0%,65%{fill:#0B0B0B;stroke:#666;filter:none}68%,84%,100%{fill:#2F8CFF;stroke:#BFDCFF;filter:drop-shadow(0 0 12px #2F8CFF) drop-shadow(0 0 30px #2F8CFF)}76%,92%{fill:#2F8CFF;stroke:#BFDCFF;filter:drop-shadow(0 0 20px #2F8CFF) drop-shadow(0 0 48px #2F8CFF)}}
 @keyframes ring{0%,66%{transform:scale(1);opacity:0}68%{opacity:.9}82%,100%{transform:scale(2.6);opacity:0}}
 @keyframes ring2{0%,76%{transform:scale(1);opacity:0}78%{opacity:.9}92%,100%{transform:scale(2.6);opacity:0}}
-@media (prefers-reduced-motion:reduce){#wire{stroke-dashoffset:0}#target{fill:#2F8CFF;stroke:#BFDCFF}}
 #said{min-height:26px;margin:6px 0 0;color:var(--lime);font-weight:600}
 section{padding:84px 0}
 .light{background:#fff;color:#0B0B0B}
@@ -73,6 +72,13 @@ footer{padding:56px 0;font-size:clamp(28px,4.6vw,56px)}footer em{font-style:norm
 form input,textarea{background:#202020;border-color:#3d3d3d;color:#fff}form input:focus,textarea:focus{background:#262626}
 .small,.small a{color:var(--mute)}
 @media (prefers-reduced-motion:reduce){.on #wire{animation:draw 12s linear infinite!important}.on #target{animation:blue 12s linear infinite!important}}
+.on.fast #wire{animation:draw2 1.9s ease-in-out both}
+.on.fast #target{animation:hit .25s 1.8s both}
+.on.fast .halo{animation:pulse 1s 1.9s ease-out}.on.fast .halo+.halo{animation:pulse 1s 2.3s ease-out}
+@keyframes draw2{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes hit{from{fill:#0B0B0B;stroke:#666;filter:none}to{fill:#2F8CFF;stroke:#BFDCFF;filter:drop-shadow(0 0 16px #2F8CFF) drop-shadow(0 0 40px #2F8CFF)}}
+@keyframes pulse{from{transform:scale(1);opacity:.9}to{transform:scale(2.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.on.fast #wire{animation:draw2 1.9s ease-in-out both!important}.on.fast #target{animation:hit .25s 1.8s both!important}}
 </style></head><body>
 <div class="ban">PREVIEW. Your live site hasn't changed, and nothing here sends.</div>
 <header class="hero"><canvas id="sky"></canvas><div class="glow"></div>
@@ -93,9 +99,10 @@ form input,textarea{background:#202020;border-color:#3d3d3d;color:#fff}form inpu
 
 <section class="light"><div class="w">
 <h2 class="rise">Working with me is easy.</h2>
+<p class="rise" style="margin:14px 0 0;font-size:19px">I'm Mike Molinari. Twenty years connecting dots for agencies and teams.</p>
 <div class="steps">
 <div class="step rise"><b>1</b><h3>Tell me WHO and WHY.</h3><p>No deck. No homework.</p></div>
-<div class="step two rise"><b>2</b><h3>I make the connection.</h3><p>I do the chasing. You show up and be you.</p></div>
+<div class="step two rise"><b>2</b><h3>I make the connection.</h3><p>I only make introductions both sides will thank me for. You show up and be you.</p></div>
 </div></div></section>
 
 <section><div class="w">
@@ -116,7 +123,7 @@ form input,textarea{background:#202020;border-color:#3d3d3d;color:#fff}form inpu
 <section class="light" id="talk"><div class="w" style="max-width:780px">
 <h2 class="rise">So, who do you want?</h2>
 <form id="f">
-<label>Your name<input></label><label>Agency or studio<input></label><label>Email<input type="email"></label><label>Phone (optional)<input type="tel"></label>
+<label>Your name<input></label><label>Email<input type="email"></label>
 <label class="full">WHO?<textarea id="who" rows="2" placeholder="The brand names, not the category"></textarea></label>
 <label class="full">WHY them, and why you?<textarea rows="2"></textarea></label>
 <div class="full"><button type="button" class="btn" id="me">Connect me</button> <span id="sent" role="status" style="font-weight:600;margin-left:10px"></span></div>
@@ -136,9 +143,11 @@ const extras=()=>[firstBrand&&'First brand typed: '+firstBrand,guilty().length&&
 function connect(){const n=dream.value.trim();
  if(!n){$('said').textContent='Give me a name first.';dream.focus();return}
  firstBrand=firstBrand||n;track('connect_dots',{brand:n});
- play();$('who').value=n;
+ quick();$('who').value=n;
  $('said').innerHTML='';const s=document.createElement('span');s.textContent="That's the picture. Now tell me why. ";const a=document.createElement('a');a.href='#talk';a.textContent='Go';a.style.color='#fff';$('said').append(s,a)}
 function play(){stage.classList.remove('on');void stage.getBoundingClientRect();stage.classList.add('on')}
+let back;
+function quick(){clearTimeout(back);stage.classList.add('fast');play();back=setTimeout(()=>{stage.classList.remove('fast');play()},6000)}
 $('go').addEventListener('click',connect);
 dream.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();connect()}});
 const wire=$('wire');
